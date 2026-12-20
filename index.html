@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101812">
+<title>نقشه مأموریت‌ها | اتاق فرماندهی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b110d;--surface:#151f18;--surface2:#1b2920;--line:#344638;--gold:#d9b96f;--text:#eef2e9;--muted:#aab7a9;--green:#9db68a;--red:#bd7163}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% -10%,#304532 0,transparent 42%),linear-gradient(160deg,#0b110d,#101a13 55%,#090e0b);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif}
+button{font:inherit}
+.topbar{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff16;background:#0b120de8;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.crest{width:39px;height:39px;flex:0 0 39px;border:1px solid #c5a65c;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:20px}.brand b{display:block;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px}.live{font-size:10px;color:#c7d2c1;border:1px solid #53634f;border-radius:30px;padding:6px 9px;white-space:nowrap}.live i{display:inline-block;width:6px;height:6px;background:#a9c48f;border-radius:50%;margin-left:5px}
+main{width:min(100%,760px);margin:auto;padding:18px 14px 48px}
+.student{border:1px solid #806d43;background:linear-gradient(120deg,#293526,#19251b);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 35px #0003}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#d9b96f18;border:1px solid #b99c5c88;display:grid;place-items:center;color:var(--gold);font-size:23px}
+.student-info{min-width:0;flex:1}.student-info small{color:var(--gold);font-size:10px}.student-info h1{font-size:17px;margin:3px 0 1px;line-height:1.5}.student-info p{font-size:11px;color:#c1cbbb;margin:0}.student-mark{font-size:10px;color:#d8c48e;border:1px solid #9a8048;border-radius:8px;padding:5px 7px;white-space:nowrap}
+.intro{padding:23px 3px 17px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:700}.intro h2{font-size:clamp(25px,7vw,38px);line-height:1.4;margin:7px 0}.intro h2 span{color:var(--gold)}.intro p{font-size:13px;color:var(--muted);line-height:2;margin:0}
+.guide{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid #46563f;border-radius:14px;background:#17231a;margin-bottom:22px}
+.guide-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:linear-gradient(145deg,#b99a59,#5b6947);display:grid;place-items:center;color:#172017;font-size:22px;border:2px solid #d7bd7b}
+.guide-text{flex:1}.guide-text b{font-size:13px;color:#f0d48e}.guide-text small{display:block;color:#93a28f;font-size:10px;margin-top:1px}.guide-text p{margin:5px 0 0;font-size:11px;line-height:1.9;color:#d0d9cc}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 12px;gap:10px}.section-head h3{font-size:16px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
+.map-panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,#17231a,#101812);padding:16px 13px 20px;overflow:hidden;position:relative}
+.map-caption{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:#aebba9;font-size:10px}.map-caption strong{color:var(--gold);font-size:11px}
+.route-map{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 0}
+.route-map:before{content:"";position:absolute;top:29px;bottom:29px;right:50%;width:2px;background:repeating-linear-gradient(to bottom,#8e9b6b 0 7px,transparent 7px 13px);opacity:.7;transform:translateX(50%)}
+.node{width:min(100%,410px);position:relative;z-index:1;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:12px;margin:5px 0;background:#1b2920;border:1px solid #40513f;border-radius:13px;color:var(--text);text-align:right;cursor:pointer;transition:.2s;box-shadow:0 7px 16px #0002}
+.node:active{transform:scale(.985)}.node.active{border-color:var(--gold);background:linear-gradient(110deg,#343321,#1b2a20);box-shadow:0 0 0 2px #d9b96f20,0 8px 20px #0003}.node.done{border-color:#718a63}.node.locked{opacity:.55}
+.node-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:#293b2c;color:var(--gold);font-size:18px;border:1px solid #59694d}.node.done .node-icon{color:#b7d39f}.node b{display:block;font-size:12px}.node small{display:block;color:#9eae9c;font-size:10px;margin-top:3px}.node-state{font-size:9px;color:#c6b57e;white-space:nowrap}
+.map-end{z-index:1;background:#263426;border:1px solid #6b7955;border-radius:30px;padding:8px 16px;font-size:10px;color:#d7dfca;margin-top:8px}
+.content-card{margin-top:18px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#19251d,#111912);padding:18px;min-height:300px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{border:1px solid #a58b50;color:var(--gold);border-radius:30px;padding:5px 9px;font-size:10px}.count{font-size:10px;color:#9aa997}
+.content-card h3{font-size:22px;margin:14px 0 7px}.description{font-size:13px;line-height:2.1;color:#c0cbbd;margin:0}
+.storybox{position:relative;margin:20px 0 18px;padding:16px;background:#202e23;border:1px solid #46583f;border-radius:12px}.storybox label{position:absolute;top:-9px;right:13px;padding:0 8px;background:#202e23;color:var(--gold);font-size:10px}.storybox p{font-size:12px;line-height:2.1;color:#dce4d8;margin:0}
+.question{font-size:14px;font-weight:700;margin:18px 0 11px}.answers{display:grid;gap:9px}.answer{width:100%;padding:12px 13px;text-align:right;background:#101812;border:1px solid #3d4c3e;border-radius:11px;color:#e5ebe1;font-size:12px;line-height:1.9;cursor:pointer}.answer:focus-visible,.node:focus-visible,.primary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.answer:hover:not(:disabled){border-color:var(--gold);background:#d9b96f0b}.answer:disabled{cursor:default}.answer.correct{border-color:#91ae7d;background:#243522}.answer.wrong{border-color:#a75c50}
+.feedback{display:none;margin-top:13px;padding:13px;border:1px solid #697c53;background:#202e22;border-radius:11px;font-size:12px;line-height:2;color:#dce5d7}.feedback.show{display:block}.feedback strong{color:var(--gold)}
+.bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}.hint{font-size:10px;color:#96a393;line-height:1.7}.primary{border:0;border-radius:10px;background:var(--gold);color:#172017;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}.primary:disabled{opacity:.35;cursor:not-allowed}
+.completion{margin-top:20px;border:1px solid #52684b;border-radius:14px;padding:15px;background:#1a281d;text-align:center;display:none}.completion.show{display:block}.completion b{color:var(--gold)}.completion p{font-size:11px;line-height:1.9;color:#c0cbbd}
+footer{text-align:center;color:#718071;font-size:10px;line-height:2;margin-top:24px;padding:0 10px}
+@media(min-width:700px){main{padding:28px 22px 60px}.student{padding:18px}.student-info h1{font-size:20px}.intro{padding:30px 4px 22px}.guide{padding:16px}.map-panel{padding:20px}.content-card{padding:25px}.node{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="crest">✦</div><div><b>اتاق فرماندهی</b><small>آمادگی دفاعی · پایه نهم</small></div></div>
+ <div class="live"><i></i> شبیه‌ساز آموزشی</div>
+</header>
+<main>
+ <section class="student">
+  <div class="avatar">♜</div>
+  <div class="student-info"><small>پرونده دانش‌آموز</small><h1>امیرمهراس زارع</h1><p>دانش‌آموز پایه نهم</p></div>
+  <div class="student-mark">پایه ۹</div>
+ </section>
+ <section class="intro">
+  <div class="eyebrow">پرونده‌های تعاملی · نقشه مسیر</div>
+  <h2>مسیر تصمیم‌ها،<br><span>روایت یک دفاع</span></h2>
+  <p>در این نقشه، از یک ایستگاه به ایستگاه بعدی برو. داستان‌ها را بخوان، به پرسش‌ها پاسخ بده و ببین تصمیم آگاهانه چه نتیجه‌ای دارد.</p>
+ </section>
+ <section class="guide">
+  <div class="guide-avatar">⚔</div>
+  <div class="guide-text"><b>راهنمای داستان: سردار آرش آذر</b><small>شخصیت خیالی · راهنمای آموزشی این شبیه‌ساز</small><p id="guideMessage">سلام امیرمهراس! در این مسیر، با دقت فکر می‌کنیم. شناخت محیط، حفظ جان مردم و همکاری، پایه تصمیم‌های درست هستند.</p></div>
+ </section>
+ <div class="section-head"><h3>نقشه مسیر مأموریت‌ها</h3><span id="mapProgress">۰ از ۶ ایستگاه کامل شده</span></div>
+ <section class="map-panel">
+  <div class="map-caption"><strong>نقشه راه · مسیر آموزشی</strong><span>برای انتخاب، روی ایستگاه بزن</span></div>
+  <div class="route-map" id="routeMap"></div>
+ </section>
+ <article class="content-card" id="storyCard" aria-live="polite"></article>
+ <section class="completion" id="completion"><b>✦ مسیر آموزشی به پایان رسید!</b><p>آفرین امیرمهراس. در این شبیه‌ساز با اهمیت شناخت محیط، همکاری، سواد رسانه‌ای، ایمنی و مسئولیت اجتماعی آشنا شدی.</p><button class="primary" onclick="restart()">شروع دوباره مسیر</button></section>
+ <footer>این سناریوها خیالی و با هدف آموزش تصمیم‌گیری مسئولانه، همکاری و حفاظت از جان انسان‌ها طراحی شده‌اند.</footer>
+</main>
+<script>
+const missions=[
+{title:"دشت یا هور؟",type:"شناخت محیط",icon:"⌖",intro:"در یک تمرین فرضی، دو منطقه متفاوت روی نقشه دیده می‌شود. منطقه نخست دشتی باز با جاده‌های مناسب است و منطقه دوم هور و نیزاری با آبراه‌های باریک و زمین گل‌آلود. در گزارش تمرین آمده است که تجهیزات سنگین دشمن در دشت مستقر شده‌اند.",scene:"اعضای گروه باید درباره ویژگی‌های طبیعی هر منطقه گفت‌وگو کنند. راهنمای گروه یادآوری می‌کند که شناخت زمین، شرایط آب‌وهوا و حفظ جان افراد در هر تصمیمی اهمیت دارد.",question:"کدام نکته، برای تحلیل این وضعیت مهم‌تر است؟",answers:["توجه به ویژگی‌های زمین و محدودیت‌های هر منطقه، همراه با اولویت‌دادن به ایمنی افراد.","نادیده‌گرفتن شرایط محیطی و انتخاب منطقه فقط به دلیل بزرگ‌تر بودن آن.","تصمیم‌گیری بدون بررسی اطلاعات و نظر کارشناسان."],correct:0,explain:"ویژگی‌های طبیعی منطقه بر رفت‌وآمد و ایمنی اثر می‌گذارد. تصمیم مسئولانه باید بر پایه اطلاعات معتبر، شناخت محیط و حفاظت از جان انسان‌ها باشد."},
+{title:"همکاری در بحران",type:"نقش نهادها",icon:"⚑",intro:"پس از وقوع یک بحران در منطقه‌ای مرزی، چند گروه برای کمک‌رسانی و حفظ آرامش مردم وارد عمل می‌شوند. هر گروه امکانات و توانایی متفاوتی دارد و هماهنگی میان آن‌ها ضروری است.",scene:"ارتش امکانات و نیروهای آموزش‌دیده دارد؛ سپاه نیز می‌تواند در هماهنگی و پشتیبانی نقش داشته باشد. گروه‌های مردمی، امدادگران و داوطلبان هم برای کمک به خانواده‌ها آماده‌اند.",question:"کدام روش، همکاری مؤثرتری ایجاد می‌کند؟",answers:["هر گروه بدون هماهنگی و جداگانه عمل کند.","تقسیم مسئولیت‌ها، تبادل اطلاعات معتبر و هماهنگی در کمک‌رسانی.","همه مسئولیت‌ها فقط به مردم واگذار شود."],correct:1,explain:"تقسیم مسئولیت و هماهنگی باعث می‌شود امکانات بهتر استفاده شوند و کمک‌ها سریع‌تر و منظم‌تر به افراد نیازمند برسند."},
+{title:"خبر یا شایعه؟",type:"سواد رسانه‌ای",icon:"◉",intro:"در زمان یک حادثه، پیامی نگران‌کننده در شبکه‌های اجتماعی منتشر می‌شود. فرستنده ادعا می‌کند که اطلاعات فوری و محرمانه‌ای دارد، اما منبع مشخصی معرفی نمی‌کند.",scene:"چند نفر از اهالی پیام را برای دیگران می‌فرستند. راهنمای گروه داوطلبان از همه می‌خواهد پیش از بازنشر، درباره درستی خبر مطمئن شوند و آرامش عمومی را حفظ کنند.",question:"واکنش درست کدام است؟",answers:["بازنشر فوری پیام برای همه، حتی بدون اطمینان.","افزودن جزئیات حدسی برای جذاب‌تر شدن خبر.","بررسی خبر از منابع رسمی و معتبر و خودداری از انتشار اطلاعات تأییدنشده."],correct:2,explain:"بررسی منبع و پرهیز از شایعه‌پراکنی، از نگرانی و آشفتگی بیشتر جلوگیری می‌کند."},
+{title:"پناه و آرامش",type:"ایمنی مردم",icon:"⌂",intro:"در یک شهر، وضعیت اضطراری اعلام شده است. خانواده‌ها نگران‌اند و کودکان نمی‌دانند باید چه کاری انجام دهند. مراکز امدادی در حال اطلاع‌رسانی هستند.",scene:"یکی از دانش‌آموزان پیشنهاد می‌کند به سالمندان و افراد کم‌توان کمک کنند، مسیرهای اعلام‌شده را دنبال کنند و از تجمع در محل‌های خطرناک بپرهیزند.",question:"کدام رفتار، مسئولانه‌تر است؟",answers:["پیروی از راهنمایی مراجع امدادی، حفظ آرامش و کمک به افراد آسیب‌پذیر.","رفتن به محل حادثه برای تماشا و فیلم‌برداری.","بی‌توجهی به هشدارها و انتشار تصاویر تأییدنشده."],correct:0,explain:"حفظ آرامش، پیروی از دستورالعمل‌های ایمنی و کمک به افراد آسیب‌پذیر از مهم‌ترین رفتارهای شهروندی در بحران است."},
+{title:"پشت جبهه؛ پشتیبانی",type:"مسئولیت اجتماعی",icon:"✚",intro:"در یک منطقه، گروهی از نیروهای امدادی و خدماتی برای کمک به مردم و بازسازی امکانات عمومی تلاش می‌کنند. آن‌ها به تجهیزات، دارو، غذا و نیروی داوطلب نیاز دارند.",scene:"مدرسه تصمیم می‌گیرد یک برنامه کمک‌رسانی با نظارت نهادهای معتبر برگزار کند. دانش‌آموزان می‌توانند در جمع‌آوری اقلام موردنیاز، اطلاع‌رسانی درست و کمک به خانواده‌ها مشارکت کنند.",question:"کدام اقدام مناسب‌تر است؟",answers:["جمع‌آوری هر نوع وسیله بدون توجه به نیاز واقعی.","هماهنگی با مراکز معتبر و تهیه اقلام موردنیاز و کمک‌های سازمان‌یافته.","انتشار نام و مشخصات خصوصی خانواده‌های نیازمند در فضای مجازی."],correct:1,explain:"کمک مؤثر باید بر اساس نیاز واقعی، با هماهنگی مراکز معتبر و با حفظ کرامت و حریم خصوصی افراد انجام شود."},
+{title:"تصمیم جمعی",type:"رهبری و اخلاق",icon:"✧",intro:"در جلسه‌ای دانش‌آموزی، اعضا درباره راه بهتر کمک به محله پس از یک حادثه اختلاف نظر دارند. بعضی‌ها بر سرعت تأکید می‌کنند و بعضی دیگر بر ایمنی و بررسی نیازها.",scene:"نماینده گروه پیشنهاد می‌دهد همه نظر بدهند، اطلاعات را بررسی کنند و تصمیمی بگیرند که هم عملی باشد و هم به کسی آسیب نزند.",question:"یک رهبر مسئولیت‌پذیر چه می‌کند؟",answers:["فقط نظر خودش را اجرا می‌کند و به دیگران فرصت صحبت نمی‌دهد.","بدون بررسی، تصمیم اکثریت را می‌پذیرد.","به نظرها گوش می‌دهد، اطلاعات را می‌سنجد و ایمنی و منافع عمومی را در نظر می‌گیرد."],correct:2,explain:"رهبری خوب یعنی شنیدن دیدگاه‌ها، بررسی شواهد، تقسیم مسئولیت و توجه به جان و کرامت انسان‌ها."}
+];
+const map=document.getElementById('routeMap'),card=document.getElementById('storyCard');
+let current=0,completed=new Set(),answered=false;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function drawMap(){
+ map.innerHTML=missions.map((m,i)=>{let done=completed.has(i),active=i===current;return `<button class="node ${active?'active':''} ${done?'done':''}" onclick="openMission(${i})" aria-label="ایستگاه ${fa(i+1)}: ${m.title}"><span class="node-icon">${done?'✓':m.icon}</span><span><b>${fa(i+1)}. ${m.title}</b><small>${m.type}</small></span><span class="node-state">${done?'تکمیل‌شده':active?'در حال مشاهده':'ایستگاه'}</span></button>`}).join('')+'<div class="map-end">✦ مقصد: یادگیری و مسئولیت‌پذیری</div>';
+ document.getElementById('mapProgress').textContent=`${fa(completed.size)} از ${fa(missions.length)} ایستگاه کامل شده`;
+}
+function renderCard(){
+ answered=false;let m=missions[current];
+ card.innerHTML=`<div class="card-top"><span class="pill">${m.type}</span><span class="count">پرونده ${fa(current+1)} از ${fa(missions.length)}</span></div>
+ <h3>${m.title}</h3><p class="description">${m.intro}</p>
+ <div class="storybox"><label>روایت داستان</label><p>${m.scene}</p></div>
+ <div class="question">${m.question}</div>
+ <div class="answers">${m.answers.map((a,i)=>`<button class="answer" onclick="choose(${i})"><b>${['الف','ب','ج'][i]})</b> ${a}</button>`).join('')}</div>
+ <div class="feedback" id="feedback"></div>
+ <div class="bottom-actions"><span class="hint" id="hint">یک گزینه را انتخاب کن تا راهنمای داستان پاسخ را توضیح دهد.</span><button class="primary" id="next" disabled onclick="nextMission()">${current===missions.length-1?'پایان مسیر':'ایستگاه بعدی ←'}</button></div>`;
+}
+function openMission(i){current=i;document.getElementById('completion').classList.remove('show');drawMap();renderCard();document.getElementById('storyCard').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('guideMessage').textContent=`به ایستگاه «${missions[i].title}» رسیدیم. با دقت بخوان و گزینه‌ای را انتخاب کن که از جان انسان‌ها و منافع عمومی بهتر محافظت می‌کند.`}
+function choose(i){
+ if(answered)return;answered=true;let m=missions[current],ok=i===m.correct,fb=document.getElementById('feedback');
+ fb.innerHTML=`<strong>${ok?'✓ آفرین! پاسخ درست است.':'△ این گزینه مناسب نیست؛ پاسخ پیشنهادی را مرور کن.'}</strong><br>${m.explain}<br><br><strong>پاسخ پیشنهادی: ${['الف','ب','ج'][m.correct]}</strong>`;
+ fb.classList.add('show');document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===m.correct)b.classList.add('correct');if(n===i&&!ok)b.classList.add('wrong')});
+ completed.add(current);drawMap();document.getElementById('next').disabled=false;document.getElementById('hint').textContent=ok?'یک ایستگاه دیگر را با موفقیت پشت سر گذاشتی.':'پاسخ پیشنهادی و دلیل آن را بخوان و ادامه بده.';
+ document.getElementById('guideMessage').textContent=ok?'تصمیم خوبی بود! مهم است که دلیل هر انتخاب را هم بفهمیم.':`اشکالی ندارد؛ یادگیری یعنی بررسی دلیل‌ها. پاسخ مناسب در توضیحات آمده است.`;
+}
+function nextMission(){
+ if(current===missions.length-1){document.getElementById('completion').classList.add('show');document.getElementById('completion').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('guideMessage').textContent='مسیر را کامل کردی امیرمهراس. دانش و همکاری، پایه‌های آمادگی و مسئولیت‌پذیری هستند.';return}
+ let next=missions.findIndex((m,i)=>i>current&&!completed.has(i));if(next<0)next=(current+1)%missions.length;openMission(next);
+}
+function restart(){completed.clear();current=0;drawMap();renderCard();document.getElementById('completion').classList.remove('show');document.getElementById('guideMessage').textContent='خوش برگشتی امیرمهراس! آماده‌ای مسیر را دوباره آغاز کنیم؟';window.scrollTo({top:0,behavior:'smooth'})}
+drawMap();renderCard();
+</script>
+</body>
+</html>
